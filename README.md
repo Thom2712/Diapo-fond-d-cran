@@ -54,7 +54,7 @@ Les réglages sont en haut du fichier :
 |---|---|---|
 | `DOSSIER_BASE` | Dossier principal, qui contient `jour` et `nuit` | `Images\diapo_fond_ecran` |
 | `DOSSIER_JOUR`, `DOSSIER_NUIT` | Dossiers des deux modes | `DOSSIER_BASE\jour` et `DOSSIER_BASE\nuit` |
-| `LATITUDE`, `LONGITUDE` | Ta position, pour le calcul du soleil | Vitry-le-François |
+| `LATITUDE`, `LONGITUDE` | Ta position, pour le calcul du soleil | Paris |
 | `DECALAGE_MIN` | Décalage en minutes du lever et du coucher (`0` = heures exactes) | `0` |
 | `INTERVALLE` | Secondes entre deux cycles (vérification + changement d'image) | `30` |
 | `DEBUG` | Affiche les actions et écrit un journal | `True` |
