@@ -1,143 +1,89 @@
-# 🌅 Fond d'écran jour / nuit
+# Fond d'écran jour / nuit
 
-Change automatiquement le fond d'écran selon **les vraies heures de lever et de coucher du soleil** :
+Programme Windows qui change automatiquement le fond d'écran selon les heures réelles de lever et de coucher du soleil : un dossier d'images pour le jour, un autre pour la nuit.
 
-- **le jour** : les images du dossier `jour` ;
-- **la nuit** : les images du dossier `nuit`.
+## Fonctionnalités
 
-Un dossier avec une seule image donne un fond fixe ; avec plusieurs images, un diaporama aléatoire (sans répétition immédiate).
+- Bascule jour / nuit calculée localement à partir de la position géographique, sans connexion internet ni API externe.
+- Un dossier d'images par mode : une seule image donne un fond fixe, plusieurs images donnent un diaporama aléatoire, sans répétition immédiate.
+- Changement d'image à intervalle régulier (30 secondes par défaut).
+- Prise en charge automatique de l'heure d'été et de l'heure d'hiver (fuseau horaire du système).
+- Décalage réglable des heures de bascule.
+- Aucune dépendance externe : bibliothèque standard Python uniquement.
+- Journal de diagnostic optionnel.
 
+## Prérequis
 
-## ✨ Fonctionnalités
+- Windows 10 ou 11
+- Python 3.8 ou supérieur, ajouté au `PATH`
 
-- Calcul du lever et du coucher du soleil **en local** (formules NOAA simplifiées) : pas d'internet, pas d'API.
-- Gestion automatique de l'heure d'été et d'hiver (fuseau horaire du système).
-- Décalage réglable pour tester ou pour basculer plus tôt ou plus tard.
-- Très léger : le programme dort entre deux cycles.
-- Journal de diagnostic (version Windows).
-- Position du téléphone ou coordonnées manuelles, écran d'accueil et/ou de verrouillage (version Android).
+## Installation
 
----
+1. Télécharger `fond_ecran_jour_nuit.pyw`.
+2. Dans Windows, régler l'arrière-plan sur **Image** (Paramètres > Personnalisation > Arrière-plan). Les modes « Diaporama » et « Windows à la une » peuvent remplacer le fond appliqué par le programme.
+3. Renseigner la latitude et la longitude dans la section `CONFIG` du fichier (voir [Configuration](#configuration)).
+4. Lancer le programme (voir [Utilisation](#utilisation)).
 
-## 🖥️ Version Windows
+## Organisation des images
 
-### Installation
-
-1. Installe [Python 3](https://www.python.org/downloads/) en cochant **Add python.exe to PATH**.
-2. Télécharge `fond_ecran_jour_nuit.pyw`.
-3. Ouvre-le avec un éditeur de texte et règle la section `CONFIG` (voir plus bas).
-4. Dans Windows, mets le fond d'écran sur **Image** (Paramètres > Personnalisation > Arrière-plan), et non sur « Diaporama » ou « Windows à la une ».
-
-### Préparer les images
-
-Le programme utilise le dossier `Images\diapo_fond_ecran`, avec deux sous-dossiers (créés automatiquement au premier lancement) :
+Le programme utilise le dossier `Images\diapo_fond_ecran`, qui contient deux sous-dossiers créés automatiquement au premier lancement :
 
 ```
 Images\diapo_fond_ecran\
-├── jour\   ← images du mode jour
-└── nuit\   ← images du mode nuit
+├── jour\    images utilisées en mode jour
+└── nuit\    images utilisées en mode nuit
 ```
 
 Formats acceptés : `.jpg`, `.jpeg`, `.png`, `.bmp`.
 
-### Configuration
+## Configuration
 
-Les réglages sont en haut du fichier :
+Les réglages se trouvent dans la section `CONFIG`, en haut du fichier.
 
-| Réglage | Rôle | Valeur par défaut |
+| Paramètre | Description | Valeur par défaut |
 |---|---|---|
-| `DOSSIER_BASE` | Dossier principal, qui contient `jour` et `nuit` | `Images\diapo_fond_ecran` |
-| `DOSSIER_JOUR`, `DOSSIER_NUIT` | Dossiers des deux modes | `DOSSIER_BASE\jour` et `DOSSIER_BASE\nuit` |
-| `LATITUDE`, `LONGITUDE` | Ta position, pour le calcul du soleil | Paris |
-| `DECALAGE_MIN` | Décalage en minutes du lever et du coucher (`0` = heures exactes) | `0` |
-| `INTERVALLE` | Secondes entre deux cycles (vérification + changement d'image) | `30` |
-| `DEBUG` | Affiche les actions et écrit un journal | `True` |
+| `DOSSIER_BASE` | Dossier principal contenant `jour` et `nuit` | `Images\diapo_fond_ecran` |
+| `DOSSIER_JOUR`, `DOSSIER_NUIT` | Dossiers d'images de chaque mode | `DOSSIER_BASE\jour` et `DOSSIER_BASE\nuit` |
+| `LATITUDE`, `LONGITUDE` | Position utilisée pour le calcul du soleil (degrés décimaux) | Paris (48.86, 2.35) |
+| `DECALAGE_MIN` | Décalage, en minutes, appliqué au lever et au coucher. `30` retarde chaque bascule de 30 minutes. | `0` |
+| `INTERVALLE` | Durée d'un cycle en secondes : vérification du mode et changement d'image | `30` |
+| `DEBUG` | Affiche les actions du programme et écrit un journal | `True` |
 
-### Lancement
+## Utilisation
 
-- **Double-clic** sur le fichier : il tourne en arrière-plan, sans fenêtre.
-- **Depuis un terminal** (pour voir les messages) : `python fond_ecran_jour_nuit.pyw`
-- **Au démarrage de Windows** : `Win + R`, tape `shell:startup`, puis place un raccourci vers le fichier dans le dossier qui s'ouvre.
-- **Pour l'arrêter** : termine le processus `pythonw.exe` dans le gestionnaire des tâches (`Ctrl + Maj + Échap`), ou `Ctrl + C` dans le terminal.
+- **Lancement** : double-clic sur le fichier. L'extension `.pyw` exécute le programme en arrière-plan, sans fenêtre.
+- **Lancement avec affichage des messages** : `python fond_ecran_jour_nuit.pyw` depuis un terminal.
+- **Démarrage automatique** : placer un raccourci vers le fichier dans le dossier ouvert par la commande `shell:startup` (`Win + R`).
+- **Arrêt** : terminer le processus `pythonw.exe` dans le gestionnaire des tâches, ou `Ctrl + C` si le programme a été lancé depuis un terminal.
 
-### Fonctionnement
+Aucun droit administrateur n'est nécessaire.
 
-À chaque cycle (30 s par défaut), le programme :
+## Fonctionnement
 
-1. calcule s'il fait jour (entre le lever et le coucher du soleil, plus le décalage) ;
-2. **jour** → applique l'image suivante du dossier `jour` ;
-3. **nuit** → applique l'image suivante du dossier `nuit`.
+À chaque cycle, le programme :
 
-L'ordre est aléatoire, sans répétition tant que le dossier n'est pas épuisé.
+1. détermine s'il fait jour, c'est-à-dire si l'heure courante se situe entre le lever et le coucher du soleil, décalage éventuel compris ;
+2. applique l'image suivante du dossier `jour` s'il fait jour, du dossier `nuit` sinon ;
+3. attend la fin du cycle, avec une cadence régulière.
 
-Le fond est changé via l'API Windows `SystemParametersInfo` (`SPI_SETDESKWALLPAPER`), en mode « Remplir ». Aucun droit administrateur n'est nécessaire.
+Les images sont parcourues dans un ordre aléatoire. Une même image n'est pas affichée deux fois de suite lorsque le dossier en contient plusieurs. Le fond est modifié par l'appel à l'API Windows `SystemParametersInfo` (`SPI_SETDESKWALLPAPER`), avec le style d'affichage « Remplir ».
 
-### Dépannage
+### Calcul du lever et du coucher du soleil
 
-Si rien ne se passe, regarde le terminal ou le journal :
-`%LOCALAPPDATA%\FondEcranJourNuit\journal.txt`
+Les heures sont obtenues avec les formules simplifiées de la NOAA (équation du temps, déclinaison solaire, angle horaire) appliquées à la latitude et à la longitude configurées, puis converties dans le fuseau horaire du système. L'écart avec les heures officielles est de l'ordre d'une à deux minutes. Aux latitudes où le soleil ne se lève ou ne se couche pas certains jours, le mode jour est utilisé.
 
-Il indique le mode détecté, le nombre d'images trouvées, l'image appliquée et la réponse de Windows. Causes fréquentes : dossier `jour` ou `nuit` vide, fond d'écran réglé sur « Diaporama » dans Windows, mauvais fuseau horaire.
+## Dépannage
 
----
+Lorsque `DEBUG` est activé, les actions du programme sont affichées dans le terminal et enregistrées dans :
 
-## 📱 Version Android
+```
+%LOCALAPPDATA%\FondEcranJourNuit\journal.txt
+```
 
-Petite application en Kotlin (voir le dossier [`android/`](android/)) :
+Le journal indique le mode détecté, le nombre d'images trouvées dans chaque dossier, l'image appliquée et la réponse de Windows.
 
-- choix d'un **dossier** d'images pour le jour et d'une **image** pour la nuit (sélecteur de fichiers Android) ;
-- utilisation de la **position du téléphone** (sans service Google) ou de coordonnées manuelles ;
-- fond d'écran d'accueil, de verrouillage, ou les deux ;
-- tâche périodique avec **WorkManager** (60 minutes par défaut, 15 minutes minimum), qui survit au redémarrage du téléphone.
-
-### Fichiers
-
-| Fichier | Rôle |
+| Symptôme | Cause probable |
 |---|---|
-| `Soleil.kt` | Calcul du lever et du coucher du soleil |
-| `Fond.kt` | Réglages, position, application du fond, tâche périodique |
-| `MainActivity.kt` | Interface de l'application |
-
-### Mise en place (Android Studio)
-
-1. Crée un projet **Empty Views Activity** nommé `FondJourNuit`, package `com.thomas.fondjournuit`, **minSdk 26**.
-2. Remplace `MainActivity.kt` et ajoute `Fond.kt` et `Soleil.kt` dans le même dossier.
-3. Dans `app/build.gradle.kts`, ajoute dans `dependencies` :
-
-   ```kotlin
-   implementation("androidx.work:work-runtime-ktx:2.9.1")
-   implementation("androidx.documentfile:documentfile:1.0.1")
-   ```
-
-4. Dans `AndroidManifest.xml`, ajoute avant `<application>` :
-
-   ```xml
-   <uses-permission android:name="android.permission.SET_WALLPAPER" />
-   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-   <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
-   ```
-
-5. Lance l'application, choisis le dossier et l'image de nuit, puis **Enregistrer et activer**.
-
-### Réglages recommandés sur le téléphone
-
-Dans Paramètres > Applications > FondJourNuit :
-
-- **Localisation** : « Toujours autoriser », pour mettre la position à jour en arrière-plan (sans cela, elle n'est mise à jour que quand l'application est ouverte) ;
-- **Batterie** : « Sans restriction », pour qu'Android ne retarde pas les changements.
-
-### Limites
-
-- Android impose **15 minutes minimum** entre deux exécutions d'une tâche périodique ; le changement peut être retardé en veille profonde ou par certains constructeurs.
-- La position utilisée est la dernière connue du système.
-- Mets l'image de nuit **en dehors** du dossier du diaporama, sinon elle pourrait aussi s'afficher le jour.
-
----
-
-## 🔧 Comment est calculé le soleil ?
-
-Les heures de lever et de coucher viennent des formules NOAA simplifiées (équation du temps, déclinaison solaire, angle horaire) appliquées à la latitude et à la longitude. L'écart avec les heures officielles est de l'ordre d'une ou deux minutes, ce qui est sans importance pour un fond d'écran. Aux latitudes polaires, sans lever ou coucher certains jours, le mode jour est utilisé.
-
-## 📄 Licence
-
-À définir. Ajoute un fichier `LICENSE` (par exemple MIT) à la racine du dépôt.
+| Le fond ne change pas | Dossier `jour` ou `nuit` vide, ou arrière-plan Windows réglé sur « Diaporama » ou « Windows à la une » |
+| Bascule jour / nuit à une heure inattendue | Fuseau horaire du système incorrect, coordonnées erronées ou `DECALAGE_MIN` non nul |
+| Aucun message affiché | Comportement normal avec un lancement par double-clic : consulter le journal |
