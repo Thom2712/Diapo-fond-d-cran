@@ -42,14 +42,14 @@ LONGITUDE = 2.35
 
 # Décalage en minutes : +30 = le mode jour démarre 30 min après le lever
 # et la nuit 30 min après le coucher. Mets 0 pour les heures exactes.
-DECALAGE_MIN = 600
+DECALAGE_MIN = 0
 
 # Toutes les INTERVALLE secondes : le programme vérifie s'il fait jour,
 # puis applique l'image suivante du dossier jour ou du dossier nuit.
 INTERVALLE = 30
 
 # --- Diagnostic ---
-DEBUG = True         # affiche ce que fait le programme + écrit un journal
+DEBUG = False        # affiche ce que fait le programme + écrit un journal
                      # (journal.txt dans %LOCALAPPDATA%\FondEcranJourNuit)
 # ====================================================
 
