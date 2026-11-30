@@ -22,7 +22,8 @@ Programme Windows qui change automatiquement le fond d'écran selon les heures r
 1. Télécharger `fond_ecran_jour_nuit.pyw`.
 2. Dans Windows, régler l'arrière-plan sur **Image** (Paramètres > Personnalisation > Arrière-plan). Les modes « Diaporama » et « Windows à la une » peuvent remplacer le fond appliqué par le programme.
 3. Renseigner la latitude et la longitude dans la section `CONFIG` du fichier (voir [Configuration](#configuration)).
-4. Lancer le programme (voir [Utilisation](#utilisation)).
+4. Placer un raccourci vers le fichier dans le dossier ouvert par la commande `shell:startup` (`Win + R`)
+5. Lancer le programme (voir [Utilisation](#utilisation)).
 
 ## Organisation des images
 
