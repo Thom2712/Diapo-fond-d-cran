@@ -47,7 +47,7 @@ Les réglages se trouvent dans la section `CONFIG`, en haut du fichier.
 | `LATITUDE`, `LONGITUDE` | Position utilisée pour le calcul du soleil (degrés décimaux) | Paris (48.86, 2.35) |
 | `DECALAGE_MIN` | Décalage, en minutes, appliqué au lever et au coucher. `30` retarde chaque bascule de 30 minutes. | `0` |
 | `INTERVALLE` | Durée d'un cycle en secondes : vérification du mode et changement d'image | `30` |
-| `DEBUG` | Affiche les actions du programme et écrit un journal | `True` |
+| `DEBUG` | Affiche les actions du programme et écrit un journal | `False` |
 
 ## Utilisation
 
