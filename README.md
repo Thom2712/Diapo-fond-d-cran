@@ -7,12 +7,6 @@ Change automatiquement le fond d'écran selon **les vraies heures de lever et de
 
 Un dossier avec une seule image donne un fond fixe ; avec plusieurs images, un diaporama aléatoire (sans répétition immédiate).
 
-Le projet existe en deux versions :
-
-| Version | Langage | Dossier |
-|---|---|---|
-| **Windows** | Python (aucune bibliothèque externe) | [`fond_ecran_jour_nuit.pyw`](fond_ecran_jour_nuit.pyw) |
-| **Android** | Kotlin | [`android/`](android/) |
 
 ## ✨ Fonctionnalités
 
